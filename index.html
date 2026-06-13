@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x:hidden; }
+  body { margin:0; background:#0a0807; color:#f4efe6; font-family:'Manrope',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#ffc24b; color:#1a1206; }
+  a { color:inherit; text-decoration:none; }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:#0a0807; }
+  ::-webkit-scrollbar-thumb { background:#2a2520; border-radius:8px; }
+  ::-webkit-scrollbar-thumb:hover { background:#3a342c; }
+  input[type=range]{ accent-color:#ffc24b; }
+  input::placeholder { color:#6f685e; }
+  @keyframes qxSunPulse { 0%,100%{transform:scale(1);opacity:.92;} 50%{transform:scale(1.06);opacity:1;} }
+  @keyframes qxOrbit { to { transform: rotate(360deg);} }
+  @keyframes qxOrbitRev { to { transform: rotate(-360deg);} }
+  @keyframes qxFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-18px);} }
+  @keyframes qxMarquee { to { transform: translateX(-50%);} }
+  @keyframes qxBounce { 0%,100%{transform:translateY(0);opacity:.45;} 50%{transform:translateY(9px);opacity:1;} }
+  @keyframes qxLoaderRing { to { transform: rotate(360deg);} }
+  @keyframes qxLoadBar { from { width:0%; } to { width:100%; } }
+  @keyframes qxFadeUp { from { transform:translateY(34px);} to { transform:translateY(0);} }
+  @keyframes qxReveal { from { opacity:0; transform:translateY(34px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes qxScaleX { from { transform:scaleX(0);} to { transform:scaleX(1);} }
+  @keyframes qxGlowPar { from { transform: translateY(-50%);} to { transform: translateY(calc(-50% + 130px));} }
+  @keyframes qxNavBg { to { background:rgba(12,10,8,.74); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); border-color:rgba(255,255,255,.08); box-shadow:0 10px 40px rgba(0,0,0,.35); } }
+  @keyframes qxLoaderOut { 0%,64%{ opacity:1; pointer-events:auto; } 100%{ opacity:0; pointer-events:none; visibility:hidden; } }
+  @property --qxn1 { syntax:"<integer>"; inherits:false; initial-value:0; }
+  @property --qxn2 { syntax:"<integer>"; inherits:false; initial-value:0; }
+  @property --qxn3 { syntax:"<integer>"; inherits:false; initial-value:0; }
+  @keyframes qxc1 { from { --qxn1:0; } to { --qxn1:4200; } }
+  @keyframes qxc2 { from { --qxn2:0; } to { --qxn2:14; } }
+  @keyframes qxc3 { from { --qxn3:0; } to { --qxn3:38; } }
+  [data-c1] { counter-reset:n var(--qxn1); animation:qxc1 2.1s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+  [data-c1]::after { content:counter(n); }
+  [data-c2] { counter-reset:n var(--qxn2); animation:qxc2 2.1s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+  [data-c2]::after { content:counter(n); }
+  [data-c3] { counter-reset:n var(--qxn3); animation:qxc3 2.1s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+  [data-c3]::after { content:counter(n); }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important; animation-iteration-count:1!important;} }
+</style>
+</helmet>
+
+<div>
+
+  <!-- ============ LOADER ============ -->
+  <div style="{{ loaderStyle }}">
+    <div style="position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,26,.14),transparent 62%);filter:blur(10px);"></div>
+    <div style="position:relative;width:128px;height:128px;display:flex;align-items:center;justify-content:center;">
+      <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,194,75,.12);border-top-color:#ffc24b;border-right-color:#ff7a1a;animation:qxLoaderRing 1s linear infinite;"></div>
+      <div style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 46%,#ff7a1a);box-shadow:0 0 44px 8px rgba(255,140,30,.55);animation:qxSunPulse 1.6s ease-in-out infinite;"></div>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif;letter-spacing:.55em;font-size:13px;color:#9c958a;padding-left:.55em;">QURAX</div>
+    <div style="width:210px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;">
+      <div style="width:0%;height:100%;background:linear-gradient(90deg,#ffc24b,#ff7a1a);border-radius:3px;animation:qxLoadBar 2s cubic-bezier(.4,0,.2,1) forwards;"></div>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.32em;color:#6f685e;">POWERING UP</div>
+  </div>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9000;background:transparent;">
+    <div style="height:100%;background:linear-gradient(90deg,#ffc24b,#ff7a1a);transform-origin:left;transform:scaleX(0);animation:qxScaleX linear both;animation-timeline:scroll(root);"></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:8000;display:flex;align-items:center;justify-content:space-between;padding:16px 7vw;border-bottom:1px solid transparent;background:transparent;animation:qxNavBg linear both;animation-timeline:scroll(root);animation-range:0 90px;">
+    <a href="#top" style="display:flex;align-items:center;gap:11px;">
+      <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:26px;font-size:14px;color:#bdb6aa;">
+      <a href="index.html" style="color:#ffc24b;font-weight:600;">Home</a>
+      <a href="How Solar Works.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">How it works</a>
+      <a href="Products.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Products</a>
+      <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+      <a href="Services.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Services</a>
+      <a href="Contact.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Contact</a>
+    </div>
+    <a href="#quote" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;padding:11px 22px;border-radius:100px;font-size:14px;box-shadow:0 10px 30px -10px rgba(255,140,30,.7);transition:transform .25s ease,box-shadow .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(255,140,30,.85);">Free quote →</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" style="position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;padding:150px 7vw 90px;scroll-margin-top:80px;">
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 85% at 72% 32%, rgba(255,124,26,.18), transparent 56%),radial-gradient(90% 70% at 18% 82%, rgba(255,194,75,.07), transparent 60%);"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:66px 66px;-webkit-mask-image:radial-gradient(circle at 62% 42%,black,transparent 72%);mask-image:radial-gradient(circle at 62% 42%,black,transparent 72%);"></div>
+
+    <!-- sun + orbits (scroll parallax) -->
+    <div style="position:absolute;right:-2%;top:50%;width:640px;height:640px;pointer-events:none;transform:translateY(-50%);animation:qxGlowPar linear both;animation-timeline:scroll(root);animation-range:0 100vh;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#ffb020,#ff7a1a 42%,transparent 70%);filter:blur(22px);animation:qxSunPulse 5.5s ease-in-out infinite;"></div>
+        <div style="position:relative;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d6,#ffc24b 38%,#ff7a1a 80%);box-shadow:0 0 100px 22px rgba(255,140,30,.5),inset 0 0 64px rgba(255,90,10,.45);"></div>
+        <div style="position:absolute;width:486px;height:486px;border-radius:50%;border:1px solid rgba(255,194,75,.18);animation:qxOrbit 19s linear infinite;">
+          <span style="position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#ffc24b;box-shadow:0 0 16px 4px rgba(255,194,75,.85);"></span>
+        </div>
+        <div style="position:absolute;width:610px;height:610px;border-radius:50%;border:1px solid rgba(255,255,255,.06);animation:qxOrbitRev 30s linear infinite;">
+          <span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 14px 4px rgba(255,124,26,.85);"></span>
+          <span style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 10px 3px rgba(255,230,163,.8);"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- floating glass stat -->
+    <div style="position:absolute;right:6vw;bottom:13%;z-index:4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(20,17,14,.55);border:1px solid rgba(255,194,75,.22);border-radius:18px;padding:16px 20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.6);animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.95s, qxFloat 6s ease-in-out 3.9s infinite;">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#9c958a;">Avg. bill reduction</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;color:#ffc24b;letter-spacing:-.02em;">86%<span style="font-size:15px;color:#bdb6aa;font-weight:500;"> ↓ lower</span></div>
+    </div>
+
+    <!-- content -->
+    <div style="position:relative;z-index:3;max-width:780px;">
+      <div style="animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.3s;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;border:1px solid rgba(255,194,75,.25);background:rgba(255,194,75,.05);padding:8px 15px;border-radius:100px;">
+        <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.8);"></span>Clean energy for UK homes &amp; business
+      </div>
+      <h1 style="animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.42s;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(42px,6.4vw,82px);line-height:1.01;letter-spacing:-.025em;margin:24px 0 0;">
+        Turn sunlight into<br><span style="color:#ffc24b;text-shadow:0 0 40px rgba(255,140,30,.4);">serious savings.</span>
+      </h1>
+      <p style="animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.54s;color:#a39c90;font-size:clamp(17px,1.7vw,20px);line-height:1.6;max-width:560px;margin:26px 0 0;">
+        Qurax designs, installs and maintains premium solar &amp; battery systems that cut your energy bills by up to 90% — engineered to pay for themselves.
+      </p>
+      <div style="animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.66s;display:flex;flex-wrap:wrap;gap:16px;margin-top:38px;">
+        <a href="#quote" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:16px;padding:16px 30px;border-radius:100px;box-shadow:0 16px 44px -12px rgba(255,140,30,.75);transition:transform .25s ease,box-shadow .25s ease;" style-hover="transform:translateY(-3px);box-shadow:0 22px 56px -12px rgba(255,140,30,.9);">Get a free quote →</a>
+        <a href="How Solar Works.dc.html" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#f4efe6;font-weight:600;font-size:16px;padding:16px 28px;border-radius:100px;transition:background .25s ease,border-color .25s ease;" style-hover="background:rgba(255,255,255,.08);border-color:rgba(255,194,75,.4);">
+          <span style="width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,194,75,.5);display:inline-flex;align-items:center;justify-content:center;color:#ffc24b;font-size:11px;">▶</span>How it works
+        </a>
+      </div>
+      <div style="animation:qxFadeUp .9s cubic-bezier(.2,.7,.2,1) both 2.78s;display:flex;align-items:center;gap:14px;margin-top:40px;color:#8f8779;font-size:14.5px;">
+        <span style="color:#ffc24b;letter-spacing:2px;font-size:15px;">★★★★★</span>
+        <span style="width:1px;height:16px;background:rgba(255,255,255,.14);"></span>
+        <span><strong style="color:#d8d2c6;font-weight:600;">4.9/5</strong> · 4,200+ installations across the UK</span>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <div style="position:absolute;bottom:30px;left:7vw;display:flex;align-items:center;gap:12px;color:#6f685e;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif;animation:qxFadeUp .9s ease both 3.1s;">
+      <span style="width:22px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:12px;display:inline-flex;justify-content:center;padding-top:6px;">
+        <span style="width:4px;height:7px;border-radius:3px;background:#ffc24b;animation:qxBounce 1.6s ease-in-out infinite;"></span>
+      </span>Scroll
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <section style="border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:22px 0;overflow:hidden;background:rgba(255,255,255,.014);">
+    <div style="display:flex;width:max-content;animation:qxMarquee 30s linear infinite;">
+      <div style="display:flex;align-items:center;gap:54px;padding-right:54px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8f8779;">
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>MCS Certified</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Tier-1 Panels</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>25-Year Warranty</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>0% VAT on Solar</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Battery Ready</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Live Monitoring</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:54px;padding-right:54px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8f8779;">
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>MCS Certified</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Tier-1 Panels</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>25-Year Warranty</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>0% VAT on Solar</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Battery Ready</span>
+        <span style="display:flex;align-items:center;gap:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#ffc24b;"></span>Live Monitoring</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" style="padding:130px 7vw;position:relative;scroll-margin-top:80px;">
+    <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>How it works
+    </div>
+    <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;max-width:640px;">From sunlight to savings in four steps.</h2>
+    <p style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 38%;color:#9c958a;font-size:18px;line-height:1.6;max-width:540px;margin-top:18px;">A fully managed journey — we handle the survey, design, paperwork and install. You just start saving.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:64px;">
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 26px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.07),rgba(255,255,255,.012));box-shadow:0 24px 60px -28px rgba(255,140,30,.5);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#ffc24b;font-weight:600;letter-spacing:.1em;">01</div>
+        <div style="width:46px;height:46px;border-radius:13px;margin:18px 0 20px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.25);display:flex;align-items:center;justify-content:center;">
+          <span style="width:18px;height:18px;border-radius:50%;border:2px solid #ffc24b;display:inline-block;"></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:0 0 10px;">Free energy survey</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">We assess your roof, usage and goals with a no-obligation site survey and feasibility check.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 26px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.07),rgba(255,255,255,.012));box-shadow:0 24px 60px -28px rgba(255,140,30,.5);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#ffc24b;font-weight:600;letter-spacing:.1em;">02</div>
+        <div style="width:46px;height:46px;border-radius:13px;margin:18px 0 20px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.25);display:flex;align-items:center;justify-content:center;">
+          <span style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:24px;height:16px;"><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:0 0 10px;">Bespoke system design</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">Engineers model panel layout, battery sizing and projected savings tailored to your property.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 26px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.07),rgba(255,255,255,.012));box-shadow:0 24px 60px -28px rgba(255,140,30,.5);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#ffc24b;font-weight:600;letter-spacing:.1em;">03</div>
+        <div style="width:46px;height:46px;border-radius:13px;margin:18px 0 20px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.25);display:flex;align-items:center;justify-content:center;">
+          <span style="display:flex;align-items:flex-end;gap:3px;height:18px;"><span style="width:4px;height:10px;background:#ffc24b;border-radius:1px;"></span><span style="width:4px;height:18px;background:#ffc24b;border-radius:1px;"></span><span style="width:4px;height:13px;background:#ffc24b;border-radius:1px;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:0 0 10px;">Certified installation</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">MCS-accredited installers fit your system in as little as one day — fully project-managed.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,194,75,.09),rgba(255,124,26,.03));border:1px solid rgba(255,194,75,.3);border-radius:22px;padding:30px 26px;transition:border-color .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.6);box-shadow:0 24px 60px -28px rgba(255,140,30,.6);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#ffc24b;font-weight:600;letter-spacing:.1em;">04</div>
+        <div style="width:46px;height:46px;border-radius:13px;margin:18px 0 20px;background:linear-gradient(160deg,#ffc24b,#ff7a1a);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,140,30,.5);">
+          <span style="width:16px;height:16px;border-radius:50%;background:#1a1206;"></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:0 0 10px;">Switch on &amp; save</h3>
+        <p style="color:#bdb6aa;font-size:15px;line-height:1.6;margin:0;">Generate clean power, track it live in the app, and watch your bills drop from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" style="padding:30px 7vw 130px;scroll-margin-top:80px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;">
+      <div>
+        <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>What we do
+        </div>
+        <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;max-width:560px;">Everything you need to go solar — under one roof.</h2>
+      </div>
+      <a href="#quote" style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;display:inline-flex;align-items:center;gap:8px;color:#ffc24b;font-weight:600;font-size:15px;border-bottom:1px solid rgba(255,194,75,.4);padding-bottom:4px;transition:gap .25s ease;" style-hover="gap:14px;">Talk to an expert →</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:58px;">
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.5px;width:26px;height:18px;"><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffc24b;border-radius:1px;"></span><span style="background:#ffd98a;border-radius:1px;"></span><span style="background:#ffd98a;border-radius:1px;"></span><span style="background:#ffd98a;border-radius:1px;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Home Solar</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">High-efficiency rooftop panels sized to your household, slashing reliance on the grid.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="position:relative;width:16px;height:24px;border:2px solid #ffc24b;border-radius:4px;display:inline-block;"><span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:7px;height:3px;background:#ffc24b;border-radius:1px;"></span><span style="position:absolute;left:1.5px;right:1.5px;bottom:1.5px;height:58%;background:#ffc24b;border-radius:1px;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Battery Storage</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">Store daytime energy for evenings and outages — use your own power around the clock.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="display:flex;align-items:flex-end;gap:3px;height:22px;"><span style="width:5px;height:12px;background:#ffd98a;border-radius:1px;"></span><span style="width:5px;height:22px;background:#ffc24b;border-radius:1px;"></span><span style="width:5px;height:17px;background:#ffc24b;border-radius:1px;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Commercial Solar</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">Scalable arrays for warehouses, offices and farms — cut overheads and hit net-zero targets.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="width:22px;height:22px;border-radius:50%;border:2px solid #ffc24b;display:flex;align-items:center;justify-content:center;"><span style="width:9px;height:9px;border-radius:50%;border:2px solid #ffc24b;"></span></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Smart Monitoring</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">A live app showing generation, usage and savings in real time — total transparency.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="width:22px;height:22px;border-radius:50%;background:conic-gradient(#ffc24b 0 70%,rgba(255,194,75,.25) 70% 100%);"></span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Maintenance &amp; Care</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">Proactive servicing, performance checks and rapid support to keep output at its peak.</p>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;transition:border-color .4s ease,background .4s ease,box-shadow .4s ease;" style-hover="border-color:rgba(255,194,75,.4);background:linear-gradient(180deg,rgba(255,194,75,.06),rgba(255,255,255,.012));box-shadow:0 28px 70px -30px rgba(255,140,30,.55);">
+        <div style="width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,rgba(255,194,75,.16),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.22);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#ffc24b;font-size:24px;line-height:1;">£</span>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin:0 0 11px;">Flexible Finance</h3>
+        <p style="color:#9c958a;font-size:15px;line-height:1.6;margin:0;">0% deposit options and spread payments often lower than your current monthly bill.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section style="position:relative;padding:96px 7vw;overflow:hidden;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);">
+    <div style="position:absolute;inset:0;background:radial-gradient(80% 130% at 50% 0%,rgba(255,124,26,.1),transparent 60%);"></div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;text-align:center;">
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;color:#ffc24b;display:flex;justify-content:center;align-items:baseline;"><span data-c1></span><span>+</span></div>
+        <div style="color:#9c958a;font-size:15px;margin-top:8px;">Installations completed</div>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;color:#ffc24b;display:flex;justify-content:center;align-items:baseline;"><span>£</span><span data-c2></span><span>M</span></div>
+        <div style="color:#9c958a;font-size:15px;margin-top:8px;">Saved on customer bills</div>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;color:#ffc24b;display:flex;justify-content:center;align-items:baseline;"><span data-c3></span><span>k</span></div>
+        <div style="color:#9c958a;font-size:15px;margin-top:8px;">Tonnes of CO₂ avoided</div>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;color:#ffc24b;display:flex;justify-content:center;align-items:baseline;gap:3px;">4.9<span style="font-size:.5em;color:#ff7a1a;">★</span></div>
+        <div style="color:#9c958a;font-size:15px;margin-top:8px;">Average customer rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SAVINGS CALCULATOR ============ -->
+  <section id="savings" style="padding:130px 7vw;scroll-margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:54px;align-items:center;">
+      <div>
+        <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Savings calculator
+        </div>
+        <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;">See what the sun could save you.</h2>
+        <p style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 38%;color:#9c958a;font-size:18px;line-height:1.6;margin-top:18px;max-width:460px;">Drag your average monthly electricity bill and watch your estimated solar savings update instantly.</p>
+
+        <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 42%;margin-top:44px;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;">
+            <span style="color:#9c958a;font-size:14px;">Your monthly electricity bill</span>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#f4efe6;">{{ billStr }}</span>
+          </div>
+          <input type="range" min="60" max="600" step="10" value="{{ bill }}" onInput="{{ onBill }}" onChange="{{ onBill }}" style="width:100%;height:6px;border-radius:6px;cursor:pointer;" />
+          <div style="display:flex;justify-content:space-between;color:#6f685e;font-size:12px;margin-top:10px;font-family:'Space Grotesk',sans-serif;">
+            <span>£60</span><span>£600+</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;position:relative;background:linear-gradient(180deg,rgba(255,194,75,.08),rgba(255,255,255,.012));border:1px solid rgba(255,194,75,.22);border-radius:26px;padding:40px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);">
+        <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,26,.25),transparent 70%);"></div>
+        <div style="position:relative;">
+          <div style="color:#bdb6aa;font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif;">Estimated annual saving</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(48px,7vw,68px);line-height:1;letter-spacing:-.03em;color:#ffc24b;margin:10px 0 4px;text-shadow:0 0 40px rgba(255,140,30,.35);">{{ savAnnual }}</div>
+          <div style="color:#9c958a;font-size:14px;">≈ {{ savMonthly }}/month back in your pocket</div>
+
+          <div style="height:1px;background:rgba(255,255,255,.1);margin:28px 0;"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;">
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;color:#f4efe6;">{{ savLifetime }}</div>
+              <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">25-yr saving</div>
+            </div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;color:#f4efe6;">{{ sysSize }}</div>
+              <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">System size</div>
+            </div>
+            <div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;color:#f4efe6;">{{ co2 }}</div>
+              <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">CO₂ cut</div>
+            </div>
+          </div>
+
+          <a href="#quote" style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:30px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:15px;padding:15px;border-radius:13px;box-shadow:0 14px 40px -12px rgba(255,140,30,.7);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Lock in these savings →</a>
+          <div style="text-align:center;color:#6f685e;font-size:12px;margin-top:14px;">Indicative estimate. Your survey gives exact figures.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section style="padding:30px 7vw 130px;">
+    <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Loved by customers
+    </div>
+    <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;max-width:560px;">Real homes. Real bills. Real difference.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:58px;">
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;">
+        <div style="color:#ffc24b;letter-spacing:3px;font-size:15px;margin-bottom:18px;">★★★★★</div>
+        <p style="font-size:17px;line-height:1.62;color:#e4ddd0;margin:0 0 26px;">"Our electricity bill went from £240 to under £30 a month. The Qurax team was flawless from survey to switch-on."</p>
+        <div style="display:flex;align-items:center;gap:13px;">
+          <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7a1a);display:flex;align-items:center;justify-content:center;color:#1a1206;font-weight:700;font-family:'Space Grotesk',sans-serif;">SH</span>
+          <div><div style="font-weight:600;font-size:15px;">Sarah &amp; Tom H.</div><div style="color:#8f8779;font-size:13px;">Manchester</div></div>
+        </div>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;">
+        <div style="color:#ffc24b;letter-spacing:3px;font-size:15px;margin-bottom:18px;">★★★★★</div>
+        <p style="font-size:17px;line-height:1.62;color:#e4ddd0;margin:0 0 26px;">"Installed across three of our warehouses. The ROI is tracking well ahead of the original projection."</p>
+        <div style="display:flex;align-items:center;gap:13px;">
+          <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7a1a);display:flex;align-items:center;justify-content:center;color:#1a1206;font-weight:700;font-family:'Space Grotesk',sans-serif;">JO</span>
+          <div><div style="font-weight:600;font-size:15px;">James O.</div><div style="color:#8f8779;font-size:13px;">Operations Director, Leeds</div></div>
+        </div>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 24%;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:34px 30px;">
+        <div style="color:#ffc24b;letter-spacing:3px;font-size:15px;margin-bottom:18px;">★★★★★</div>
+        <p style="font-size:17px;line-height:1.62;color:#e4ddd0;margin:0 0 26px;">"Clean install, brilliant app, and genuinely helpful aftercare. Couldn't recommend Qurax more highly."</p>
+        <div style="display:flex;align-items:center;gap:13px;">
+          <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7a1a);display:flex;align-items:center;justify-content:center;color:#1a1206;font-weight:700;font-family:'Space Grotesk',sans-serif;">PN</span>
+          <div><div style="font-weight:600;font-size:15px;">Priya N.</div><div style="color:#8f8779;font-size:13px;">Bristol</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" style="padding:30px 7vw 130px;scroll-margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:54px;align-items:start;">
+      <div style="position:sticky;top:120px;">
+        <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>FAQ
+        </div>
+        <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;">Questions, answered.</h2>
+        <p style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 38%;color:#9c958a;font-size:17px;line-height:1.6;margin-top:18px;max-width:340px;">Still curious? Our advisors are happy to talk — no pressure, no jargon.</p>
+      </div>
+
+      <div ref="{{ faqRef }}" style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 18%;">
+        <div data-faq-index="0" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">How much can I really save?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">Most customers cut their electricity bills by 70–90%. With a battery and export tariff, some effectively eliminate their bill — your survey gives an exact, property-specific figure.</p></div>
+        </div>
+        <div data-faq-index="1" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">How long does installation take?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">A typical home install is completed in a single day. Larger or commercial systems may take two to three days. We handle all scaffolding, wiring and grid paperwork for you.</p></div>
+        </div>
+        <div data-faq-index="2" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">Does it work in cloudy UK weather?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">Yes. Modern panels generate from daylight, not just direct sun, so they perform well even on overcast British days. UK homes routinely produce strong year-round yields.</p></div>
+        </div>
+        <div data-faq-index="3" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">Do I need a battery?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">Not necessarily — but a battery lets you use solar power in the evening and stay powered during outages, typically boosting self-consumption from ~40% to 80%+. We advise honestly on what is worth it for you.</p></div>
+        </div>
+        <div data-faq-index="4" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">What warranty do I get?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">Panels carry a 25-year performance warranty, with comprehensive cover on inverters and batteries plus our own workmanship guarantee. Everything is MCS-certified.</p></div>
+        </div>
+        <div data-faq-index="5" style="border-bottom:1px solid rgba(255,255,255,.09);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:18px;">What about upfront cost &amp; finance?</span>
+            <span data-faq-icon style="color:#ffc24b;font-size:24px;line-height:1;flex-shrink:0;transition:transform .3s ease;">+</span>
+          </div>
+          <div data-faq-body style="overflow:hidden;transition:max-height .45s ease,opacity .4s ease;max-height:0;opacity:0;"><p style="color:#9c958a;font-size:15.5px;line-height:1.65;margin:0 0 24px;">Solar is 0% VAT in the UK. We offer flexible finance with 0% deposit options, and monthly payments are often lower than the bill you are already paying — so you can save from day one.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUOTE CTA ============ -->
+  <section id="quote" style="position:relative;padding:120px 7vw;overflow:hidden;scroll-margin-top:80px;">
+    <div style="position:absolute;inset:0;background:radial-gradient(90% 120% at 50% 120%,rgba(255,124,26,.18),transparent 60%);"></div>
+    <div style="position:relative;max-width:880px;margin:0 auto;text-align:center;">
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 30%;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+        <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Get started
+      </div>
+      <h2 style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 34%;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,5.4vw,64px);line-height:1.03;letter-spacing:-.03em;margin:18px 0 0;">Ready to own your energy?</h2>
+      <p style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 38%;color:#a39c90;font-size:19px;line-height:1.6;margin:20px auto 0;max-width:520px;">Get a free, no-obligation quote in under 60 seconds. No pushy sales, no upfront survey fees.</p>
+
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 42%;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:42px;max-width:680px;margin-left:auto;margin-right:auto;">
+        <input type="text" placeholder="Full name" style="flex:1 1 200px;padding:16px 18px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#f4efe6;font-family:'Manrope',sans-serif;font-size:15px;outline:none;transition:border-color .25s ease,background .25s ease;" style-focus="border-color:#ffc24b;background:rgba(255,194,75,.06);" />
+        <input type="text" placeholder="Postcode" style="flex:1 1 140px;padding:16px 18px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#f4efe6;font-family:'Manrope',sans-serif;font-size:15px;outline:none;transition:border-color .25s ease,background .25s ease;" style-focus="border-color:#ffc24b;background:rgba(255,194,75,.06);" />
+        <input type="email" placeholder="Email address" style="flex:1 1 200px;padding:16px 18px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#f4efe6;font-family:'Manrope',sans-serif;font-size:15px;outline:none;transition:border-color .25s ease,background .25s ease;" style-focus="border-color:#ffc24b;background:rgba(255,194,75,.06);" />
+        <button type="button" style="flex:1 1 100%;margin-top:4px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:16px;padding:17px;border:none;border-radius:13px;cursor:pointer;box-shadow:0 16px 44px -12px rgba(255,140,30,.75);transition:transform .25s ease,box-shadow .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 22px 56px -12px rgba(255,140,30,.9);">Get my free quote →</button>
+      </div>
+      <div style="animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 46%;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:26px;color:#8f8779;font-size:13.5px;">
+        <span style="display:flex;align-items:center;gap:8px;"><span style="color:#ffc24b;">✓</span> MCS-certified installers</span>
+        <span style="display:flex;align-items:center;gap:8px;"><span style="color:#ffc24b;">✓</span> 25-year warranty</span>
+        <span style="display:flex;align-items:center;gap:8px;"><span style="color:#ffc24b;">✓</span> Rated 4.9/5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="border-top:1px solid rgba(255,255,255,.08);padding:70px 7vw 40px;background:rgba(255,255,255,.012);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:44px;">
+      <div style="max-width:280px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+        </div>
+        <p style="color:#8f8779;font-size:14.5px;line-height:1.6;margin:18px 0 0;">Premium solar &amp; battery systems for UK homes and businesses. Clean power, real savings.</p>
+        <div style="display:flex;gap:18px;margin-top:22px;color:#9c958a;font-size:14px;font-family:'Space Grotesk',sans-serif;">
+          <a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Instagram</a>
+          <a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">LinkedIn</a>
+          <a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">X</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6f685e;margin-bottom:16px;">Company</div>
+        <div style="display:flex;flex-direction:column;gap:12px;color:#bdb6aa;font-size:14.5px;">
+          <a href="About.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">About us</a>
+          <a href="Team.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Our team</a>
+          <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+          <a href="#quote" style="transition:color .25s;" style-hover="color:#ffc24b;">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6f685e;margin-bottom:16px;">Services</div>
+        <div style="display:flex;flex-direction:column;gap:12px;color:#bdb6aa;font-size:14.5px;">
+          <a href="Solar System.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Home Solar</a>
+          <a href="Solar System.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Battery Storage</a>
+          <a href="Solar System.dc.html#packages" style="transition:color .25s;" style-hover="color:#ffc24b;">Packages</a>
+          <a href="How Solar Works.dc.html#simulator" style="transition:color .25s;" style-hover="color:#ffc24b;">Savings simulator</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6f685e;margin-bottom:16px;">Resources</div>
+        <div style="display:flex;flex-direction:column;gap:12px;color:#bdb6aa;font-size:14.5px;">
+          <a href="#savings" style="transition:color .25s;" style-hover="color:#ffc24b;">Savings guide</a>
+          <a href="#faq" style="transition:color .25s;" style-hover="color:#ffc24b;">FAQs</a>
+          <a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Warranty</a>
+          <a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Blog</a>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:54px;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);color:#6f685e;font-size:13px;">
+      <span>© 2026 Qurax Ltd · Registered in England &amp; Wales</span>
+      <span style="display:flex;gap:22px;"><a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Privacy</a><a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Terms</a><a href="#" style="transition:color .25s;" style-hover="color:#ffc24b;">Cookies</a></span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { bill: 220, loaderFading: false, loaderGone: false };
+
+  componentDidMount() { this._boot(); }
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); }
+
+  _boot() {
+    if (this._booted) return;
+    this._booted = true;
+    this._t1 = setTimeout(() => this.setState({ loaderFading: true }), 1900);
+    this._t2 = setTimeout(() => this.setState({ loaderGone: true }), 2600);
+  }
+
+  onBill = (e) => { this.setState({ bill: parseInt(e.target.value, 10) }); };
+
+  faqRef = (el) => {
+    if (!el || el.__wired) return;
+    el.__wired = true;
+    el.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-faq-index]');
+      if (!item || !el.contains(item)) return;
+      const body = item.querySelector('[data-faq-body]');
+      const icon = item.querySelector('[data-faq-icon]');
+      const isOpen = item.getAttribute('data-open') === '1';
+      el.querySelectorAll('[data-faq-index]').forEach((it) => {
+        it.setAttribute('data-open', '0');
+        const b = it.querySelector('[data-faq-body]');
+        const ic = it.querySelector('[data-faq-icon]');
+        if (b) { b.style.maxHeight = '0px'; b.style.opacity = '0'; }
+        if (ic) ic.style.transform = 'rotate(0deg)';
+      });
+      if (!isOpen) {
+        item.setAttribute('data-open', '1');
+        if (body) { body.style.maxHeight = body.scrollHeight + 'px'; body.style.opacity = '1'; }
+        if (icon) icon.style.transform = 'rotate(135deg)';
+      }
+    });
+  };
+
+  renderVals() {
+    this._boot();
+    const bill = this.state.bill;
+
+    const loaderStyle = {
+      position: 'fixed', inset: 0, zIndex: 9999, background: '#0a0807',
+      display: this.state.loaderGone ? 'none' : 'flex',
+      flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '30px',
+      transition: 'opacity .6s ease',
+      opacity: this.state.loaderFading ? 0 : 1,
+      pointerEvents: this.state.loaderFading ? 'none' : 'auto',
+    };
+    const monthlySav = Math.round(bill * 0.88);
+    const annualSav = monthlySav * 12;
+    const lifetime = annualSav * 25;
+    const sysSize = bill / 45;
+    const co2 = sysSize * 0.9;
+    const f = (n) => Math.round(n).toLocaleString('en-GB');
+
+    return {
+      loaderStyle,
+      bill,
+      onBill: this.onBill,
+      faqRef: this.faqRef,
+      billStr: '£' + f(bill),
+      savMonthly: '£' + f(monthlySav),
+      savAnnual: '£' + f(annualSav),
+      savLifetime: '£' + f(lifetime),
+      sysSize: sysSize.toFixed(1) + ' kW',
+      co2: co2.toFixed(1) + ' t/yr',
+    };
+  }
+}
+</script>
+</body>
+</html>

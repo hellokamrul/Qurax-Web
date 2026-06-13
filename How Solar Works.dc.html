@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  image-slot { display:block; border-radius:18px; overflow:hidden; background:rgba(255,255,255,.03); }
+  html { scroll-behavior: smooth; overflow-x:hidden; }
+  body { margin:0; background:#0a0807; color:#f4efe6; font-family:'Manrope',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#ffc24b; color:#1a1206; }
+  a { color:inherit; text-decoration:none; }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:#0a0807; }
+  ::-webkit-scrollbar-thumb { background:#2a2520; border-radius:8px; }
+  input[type=range]{ -webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:rgba(255,255,255,.12);outline:none; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7a1a);cursor:pointer;box-shadow:0 4px 14px rgba(255,140,30,.6);border:3px solid #1a1206; }
+  input[type=range]::-moz-range-thumb{ width:18px;height:18px;border-radius:50%;background:#ffc24b;cursor:pointer;border:3px solid #1a1206; }
+  @keyframes qxSunPulse { 0%,100%{transform:scale(1);opacity:.92;} 50%{transform:scale(1.06);opacity:1;} }
+  @keyframes qxOrbit { to { transform: rotate(360deg);} }
+  @keyframes qxFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-16px);} }
+  @keyframes qxNavBg { to { background:rgba(12,10,8,.74); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); border-color:rgba(255,255,255,.08); box-shadow:0 10px 40px rgba(0,0,0,.35); } }
+  @keyframes qxReveal { from { opacity:0; transform:translateY(34px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes qxScaleX { from { transform:scaleX(0);} to { transform:scaleX(1);} }
+  @keyframes qxFlow { from { background-position:0 0; } to { background-position:40px 0; } }
+  @keyframes qxFlowV { from { background-position:0 0; } to { background-position:0 36px; } }
+  @keyframes qxDash { to { stroke-dashoffset:-1000; } }
+  @keyframes qxSpin { to { transform: rotate(-360deg);} }
+  @keyframes qxBolt { 0%,100%{opacity:.4;transform:scale(.96);} 50%{opacity:1;transform:scale(1.05);} }
+  @keyframes qxChargePulse { 0%,100%{ box-shadow:0 0 0 0 rgba(127,224,168,.5);} 70%{ box-shadow:0 0 0 16px rgba(127,224,168,0);} }
+  .qx-reveal { animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 0% cover 32%; }
+  .qx-appl-input{ position:absolute;opacity:0;width:0;height:0;pointer-events:none; }
+  .qx-appl-card:has(.qx-appl-input:checked){ border-color:rgba(255,194,75,.55)!important; background:linear-gradient(180deg,rgba(255,194,75,.12),rgba(255,124,26,.04))!important; }
+  .qx-switch{ width:42px;height:24px;border-radius:100px;background:rgba(255,255,255,.14);position:relative;flex-shrink:0;transition:background .25s ease; }
+  .qx-appl-card:has(.qx-appl-input:checked) .qx-switch{ background:linear-gradient(135deg,#ffc24b,#ff7a1a); }
+  .qx-knob{ position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s ease;box-shadow:0 2px 5px rgba(0,0,0,.3); }
+  .qx-appl-card:has(.qx-appl-input:checked) .qx-knob{ transform:translateX(18px); }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important; animation-iteration-count:1!important;} }
+</style>
+</helmet>
+
+<div>
+
+  <!-- SCROLL PROGRESS -->
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9000;">
+    <div style="height:100%;background:linear-gradient(90deg,#ffc24b,#ff7a1a);transform-origin:left;transform:scaleX(0);animation:qxScaleX linear both;animation-timeline:scroll(root);"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:8000;display:flex;align-items:center;justify-content:space-between;padding:16px 7vw;border-bottom:1px solid transparent;background:transparent;animation:qxNavBg linear both;animation-timeline:scroll(root);animation-range:0 90px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:26px;font-size:14px;color:#bdb6aa;">
+      <a href="index.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Home</a>
+      <a href="How Solar Works.dc.html" style="color:#ffc24b;font-weight:600;">How it works</a>
+      <a href="Products.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Products</a>
+      <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+      <a href="Services.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Services</a>
+      <a href="Contact.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Contact</a>
+    </div>
+    <a href="index.html#quote" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;padding:11px 22px;border-radius:100px;font-size:14px;box-shadow:0 10px 30px -10px rgba(255,140,30,.7);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Free quote →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position:relative;min-height:88vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 7vw 80px;">
+    <div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 8%, rgba(255,124,26,.2), transparent 56%);"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 30%,black,transparent 70%);mask-image:radial-gradient(circle at 50% 30%,black,transparent 70%);"></div>
+    <div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:30px;">
+      <div style="position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ffb020,#ff7a1a 45%,transparent 70%);filter:blur(20px);animation:qxSunPulse 5s ease-in-out infinite;"></div>
+      <div style="position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d6,#ffc24b 40%,#ff7a1a 82%);box-shadow:0 0 60px 14px rgba(255,140,30,.5);"></div>
+      <div style="position:absolute;width:150px;height:150px;border-radius:50%;border:1px dashed rgba(255,194,75,.35);animation:qxOrbit 16s linear infinite;"></div>
+    </div>
+    <div style="position:relative;display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;border:1px solid rgba(255,194,75,.25);background:rgba(255,194,75,.05);padding:8px 15px;border-radius:100px;">The science of saving</div>
+    <h1 style="position:relative;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.03em;margin:22px 0 0;max-width:900px;">From a ray of sun<br>to <span style="color:#ffc24b;text-shadow:0 0 40px rgba(255,140,30,.4);">money in your pocket.</span></h1>
+    <p style="position:relative;color:#a39c90;font-size:clamp(17px,1.7vw,20px);line-height:1.6;max-width:580px;margin:24px 0 0;">Follow a single beam of sunlight as it becomes free electricity for your home in Bangladesh — and a payment from the grid through net metering. Then build your own system below.</p>
+    <div style="position:relative;display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;justify-content:center;">
+      <a href="#journey" style="background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:16px;padding:15px 28px;border-radius:100px;box-shadow:0 16px 44px -12px rgba(255,140,30,.75);transition:transform .25s ease;" style-hover="transform:translateY(-3px);">See the journey ↓</a>
+      <a href="#simulator" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#f4efe6;font-weight:600;font-size:16px;padding:15px 26px;border-radius:100px;transition:background .25s ease;" style-hover="background:rgba(255,255,255,.08);">Try the simulator</a>
+    </div>
+  </section>
+
+  <!-- REALISTIC ROOFTOP BAND -->
+  <section style="padding:10px 7vw 30px;">
+    <div class="qx-reveal" style="position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,194,75,.18);box-shadow:0 30px 80px -36px rgba(0,0,0,.7);">
+      <image-slot id="qx-hsw-rooftop" style="width:100%;height:clamp(280px,42vw,440px);" shape="rect" placeholder="Drop a rooftop solar photo — a home in Bangladesh"></image-slot>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:26px 30px;background:linear-gradient(0deg,rgba(10,8,7,.9),rgba(10,8,7,.25) 60%,transparent);pointer-events:none;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ffc24b;margin-bottom:8px;"><span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Across Bangladesh</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em;">Real rooftops. Real savings. From Dhaka to the village.</div>
+        <div style="color:#cfc7ba;font-size:14.5px;margin-top:6px;max-width:560px;">Thousands of homes and businesses now run on the sun and net metering — paying a fraction of their old bill.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENERGY JOURNEY -->
+  <section id="journey" style="padding:120px 7vw;position:relative;scroll-margin-top:80px;">
+    <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>The energy journey
+    </div>
+    <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 0;max-width:680px;">Six steps from sunshine to savings.</h2>
+    <p class="qx-reveal" style="color:#9c958a;font-size:18px;line-height:1.6;max-width:560px;margin-top:16px;">Every panel quietly runs this loop all day long. Here's exactly what happens to the light that hits your roof.</p>
+
+    <!-- flow rail -->
+    <div style="position:relative;margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;">
+      <div style="position:absolute;top:42px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,194,75,.7) 0 10px,transparent 10px 20px);background-size:40px 2px;animation:qxFlow 1.1s linear infinite;opacity:.6;"></div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(255,194,75,.18),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.3);display:flex;align-items:center;justify-content:center;">
+          <div style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d6,#ffc24b 45%,#ff7a1a);box-shadow:0 0 22px rgba(255,140,30,.7);animation:qxSunPulse 4s ease-in-out infinite;"></div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#ffc24b;font-weight:600;margin-top:18px;letter-spacing:.08em;">01 · SUNLIGHT</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">Photons hit the roof</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">Daylight — even when cloudy — carries energy down to your panels.</p>
+      </div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(255,194,75,.18),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.3);display:flex;align-items:center;justify-content:center;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:38px;height:28px;transform:perspective(70px) rotateX(16deg);"><span style="background:#2a6fdb;border-radius:1px;"></span><span style="background:#2a6fdb;border-radius:1px;"></span><span style="background:#2a6fdb;border-radius:1px;"></span><span style="background:#3f86ff;border-radius:1px;"></span><span style="background:#3f86ff;border-radius:1px;"></span><span style="background:#3f86ff;border-radius:1px;"></span></div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#ffc24b;font-weight:600;margin-top:18px;letter-spacing:.08em;">02 · PANELS</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">PV cells make DC</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">Silicon cells knock electrons loose, creating direct-current electricity.</p>
+      </div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(255,194,75,.18),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.3);display:flex;align-items:center;justify-content:center;">
+          <div style="width:36px;height:36px;border-radius:9px;border:2px solid #ffc24b;display:flex;align-items:center;justify-content:center;color:#ffc24b;font-size:20px;animation:qxBolt 1.6s ease-in-out infinite;">⚡</div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#ffc24b;font-weight:600;margin-top:18px;letter-spacing:.08em;">03 · INVERTER</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">DC becomes AC</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">The inverter converts it to the 230V AC your home actually uses.</p>
+      </div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(255,194,75,.18),rgba(255,124,26,.05));border:1px solid rgba(255,194,75,.3);display:flex;align-items:center;justify-content:center;">
+          <div style="width:34px;height:30px;position:relative;"><div style="position:absolute;bottom:0;width:100%;height:60%;background:#ffc24b;border-radius:2px;"></div><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:14px solid #ffc24b;"></div></div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#ffc24b;font-weight:600;margin-top:18px;letter-spacing:.08em;">04 · YOUR HOME</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">Powers appliances</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">Free solar runs your lights, fridge, TV and AC in real time.</p>
+      </div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(127,224,168,.18),rgba(63,174,122,.05));border:1px solid rgba(127,224,168,.35);display:flex;align-items:center;justify-content:center;">
+          <div style="width:24px;height:34px;border:2px solid #7be0a8;border-radius:4px;position:relative;"><span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:10px;height:3px;background:#7be0a8;border-radius:1px;"></span><span style="position:absolute;left:2px;right:2px;bottom:2px;height:62%;background:#7be0a8;border-radius:1px;"></span></div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#7be0a8;font-weight:600;margin-top:18px;letter-spacing:.08em;">05 · BATTERY</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">Stores the extra</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">Surplus daytime power is banked for evenings and outages.</p>
+      </div>
+
+      <div class="qx-reveal" style="position:relative;text-align:center;">
+        <div style="width:84px;height:84px;margin:0 auto;border-radius:24px;background:linear-gradient(160deg,rgba(91,140,255,.16),rgba(42,111,219,.05));border:1px solid rgba(91,140,255,.32);display:flex;align-items:center;justify-content:center;">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:30px;"><span style="width:5px;height:14px;background:#5b8cff;border-radius:1px;"></span><span style="width:5px;height:24px;background:#5b8cff;border-radius:1px;"></span><span style="width:5px;height:30px;background:#5b8cff;border-radius:1px;"></span></div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#5b8cff;font-weight:600;margin-top:18px;letter-spacing:.08em;">06 · THE GRID</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;margin:7px 0 8px;">Sells back for ৳</h3>
+        <p style="color:#b3ab9d;font-size:14px;line-height:1.58;margin:0;">Surplus units flow to the grid — your net-metering bill drops in return.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HYBRID MODEL -->
+  <section style="padding:30px 7vw 120px;scroll-margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:54px;align-items:center;">
+      <div>
+        <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;"><span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>The hybrid model</div>
+        <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 0;">Solar, battery &amp; grid — working as one.</h2>
+        <p class="qx-reveal" style="color:#9c958a;font-size:18px;line-height:1.6;margin-top:16px;max-width:480px;">A hybrid system intelligently chooses the cheapest source every second: use the sun first, your battery next, and the grid only as a last resort — while selling any surplus.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:32px;">
+          <div class="qx-reveal" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#ffc24b;box-shadow:0 0 10px 2px rgba(255,194,75,.7);flex-shrink:0;"></span>
+            <div><strong style="font-weight:600;">Daytime:</strong> <span style="color:#9c958a;">Panels run the house and charge the battery at once.</span></div>
+          </div>
+          <div class="qx-reveal" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#7be0a8;box-shadow:0 0 10px 2px rgba(127,224,168,.7);flex-shrink:0;"></span>
+            <div><strong style="font-weight:600;">Evening:</strong> <span style="color:#9c958a;">Stored battery power takes over — no grid needed.</span></div>
+          </div>
+          <div class="qx-reveal" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#5b8cff;box-shadow:0 0 10px 2px rgba(91,140,255,.7);flex-shrink:0;"></span>
+            <div><strong style="font-weight:600;">Surplus:</strong> <span style="color:#9c958a;">Extra energy is exported to the grid for cash.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- hybrid diagram -->
+      <div class="qx-reveal" style="position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:40px 34px;overflow:hidden;">
+        <div style="position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,26,.2),transparent 70%);"></div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:0;">
+          <!-- sun node -->
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(255,194,75,.1);border:1px solid rgba(255,194,75,.3);padding:12px 20px;border-radius:14px;">
+            <span style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d6,#ffc24b 45%,#ff7a1a);box-shadow:0 0 16px rgba(255,140,30,.7);"></span>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">Solar Array</span>
+          </div>
+          <div style="width:3px;height:34px;background:linear-gradient(#ffc24b,transparent);background-size:3px 12px;animation:qxFlowV .8s linear infinite;"></div>
+          <!-- inverter hub -->
+          <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;padding:13px 24px;border-radius:14px;font-family:'Space Grotesk',sans-serif;font-weight:700;box-shadow:0 0 30px rgba(255,140,30,.4);">Hybrid Inverter</div>
+          <div style="display:flex;justify-content:space-between;width:100%;margin-top:10px;gap:10px;">
+            <div style="flex:1;height:30px;border-left:3px dashed rgba(127,224,168,.6);"></div>
+            <div style="flex:1;height:30px;border-left:3px dashed rgba(255,194,75,.6);"></div>
+            <div style="flex:1;height:30px;border-left:3px dashed rgba(91,140,255,.6);"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;">
+            <div style="text-align:center;background:rgba(127,224,168,.08);border:1px solid rgba(127,224,168,.3);border-radius:12px;padding:14px 8px;">
+              <div style="font-size:22px;animation:qxChargePulse 2.4s ease-in-out infinite;width:20px;height:26px;border:2px solid #7be0a8;border-radius:3px;margin:0 auto 8px;position:relative;"><span style="position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:8px;height:2px;background:#7be0a8;"></span></div>
+              <div style="font-size:12.5px;color:#7be0a8;font-weight:600;font-family:'Space Grotesk',sans-serif;">Battery</div>
+            </div>
+            <div style="text-align:center;background:rgba(255,194,75,.08);border:1px solid rgba(255,194,75,.3);border-radius:12px;padding:14px 8px;">
+              <div style="width:22px;height:20px;margin:0 auto 8px;position:relative;"><div style="position:absolute;bottom:0;width:100%;height:60%;background:#ffc24b;border-radius:2px;"></div><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:9px solid #ffc24b;"></div></div>
+              <div style="font-size:12.5px;color:#ffc24b;font-weight:600;font-family:'Space Grotesk',sans-serif;">Home</div>
+            </div>
+            <div style="text-align:center;background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.3);border-radius:12px;padding:14px 8px;">
+              <div style="display:flex;align-items:flex-end;justify-content:center;gap:3px;height:22px;margin-bottom:8px;"><span style="width:4px;height:10px;background:#5b8cff;border-radius:1px;"></span><span style="width:4px;height:16px;background:#5b8cff;border-radius:1px;"></span><span style="width:4px;height:22px;background:#5b8cff;border-radius:1px;"></span></div>
+              <div style="font-size:12.5px;color:#5b8cff;font-weight:600;font-family:'Space Grotesk',sans-serif;">Grid ৳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILL REDUCTION + SELL -->
+  <section style="padding:30px 7vw 120px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;">
+      <!-- bill reduction -->
+      <div class="qx-reveal" style="background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:38px 34px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#ffc24b;">How it cuts your bill</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;margin:12px 0 22px;">Every kWh you self-generate is a kWh you don't buy.</h3>
+        <div style="display:flex;align-items:flex-end;gap:26px;height:200px;padding:0 10px;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#e4ddd0;margin-bottom:8px;">৳3,500</div>
+            <div style="width:100%;max-width:90px;height:88%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#3a342c,#2a2520);"></div>
+            <div style="color:#9c958a;font-size:13px;margin-top:10px;">Before solar</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#ffc24b;margin-bottom:8px;">৳520</div>
+            <div style="width:100%;max-width:90px;height:13%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#ffc24b,#ff7a1a);box-shadow:0 0 28px rgba(255,140,30,.5);"></div>
+            <div style="color:#9c958a;font-size:13px;margin-top:10px;">After solar</div>
+          </div>
+        </div>
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:#9c958a;font-size:14.5px;line-height:1.6;">You only pay for the slice the sun and battery can't cover — typically <strong style="color:#ffc24b;font-weight:600;">10–30%</strong> of your old bill.</div>
+      </div>
+
+      <!-- sell electricity -->
+      <div class="qx-reveal" style="background:linear-gradient(180deg,rgba(91,140,255,.07),rgba(255,255,255,.01));border:1px solid rgba(91,140,255,.22);border-radius:24px;padding:38px 34px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.25),transparent 70%);"></div>
+        <div style="position:relative;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#5b8cff;">Selling electricity</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;margin:12px 0 22px;">Your meter can run backward.</h3>
+          <div style="display:flex;align-items:center;justify-content:center;gap:18px;height:200px;">
+            <div style="position:relative;width:120px;height:120px;border-radius:50%;border:3px solid rgba(91,140,255,.4);display:flex;align-items:center;justify-content:center;">
+              <div style="position:absolute;width:100%;height:100%;border-radius:50%;border-top:3px solid #5b8cff;border-right:3px solid transparent;border-bottom:3px solid transparent;border-left:3px solid transparent;animation:qxSpin 2.4s linear infinite;"></div>
+              <div style="text-align:center;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#5b8cff;">↺</div><div style="font-size:11px;color:#9c958a;letter-spacing:.1em;">EXPORTING</div></div>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;color:#5b8cff;letter-spacing:-.02em;">৳5<span style="font-size:15px;color:#9c958a;font-weight:500;">/unit</span></div>
+              <div style="color:#9c958a;font-size:13.5px;margin-top:4px;max-width:160px;">Credited for every unit you export to the grid under Bangladesh&rsquo;s net-metering policy.</div>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(91,140,255,.18);color:#9c958a;font-size:14.5px;line-height:1.6;">A typical home offsets <strong style="color:#5b8cff;font-weight:600;">৳15,000–৳35,000 a year</strong> from surplus solar fed back to the grid.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATTS EXPLAINER -->
+  <section style="padding:30px 7vw 110px;">
+    <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;"><span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Watts, demystified</div>
+    <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.06;letter-spacing:-.025em;margin:16px 0 0;max-width:640px;">Production, usage &amp; sales — in plain numbers.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:46px;">
+      <div class="qx-reveal" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px 26px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#ffc24b;letter-spacing:-.02em;">440<span style="font-size:18px;color:#9c958a;font-weight:500;">W</span></div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;margin:12px 0 8px;">One modern panel</h3>
+        <p style="color:#9c958a;font-size:14.5px;line-height:1.6;margin:0;">A single Tier-1 panel is rated around 440W at peak — enough to run a fridge and TV together.</p>
+      </div>
+      <div class="qx-reveal" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px 26px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#ffc24b;letter-spacing:-.02em;">4.4<span style="font-size:18px;color:#9c958a;font-weight:500;">kW</span></div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;margin:12px 0 8px;">A typical home array</h3>
+        <p style="color:#9c958a;font-size:14.5px;line-height:1.6;margin:0;">Ten panels make a 4.4kW system — producing well over 6,000kWh of free power a year in Bangladesh&rsquo;s strong sun.</p>
+      </div>
+      <div class="qx-reveal" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px 26px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#ffc24b;letter-spacing:-.02em;">~6,400<span style="font-size:18px;color:#9c958a;font-weight:500;">kWh</span></div>
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;margin:12px 0 8px;">Yearly production</h3>
+        <p style="color:#9c958a;font-size:14.5px;line-height:1.6;margin:0;">Self-use about 60% and export the rest — saving and earning at the same time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIMULATOR ============ -->
+  <section id="simulator" ref="{{ simRef }}" style="padding:120px 7vw;position:relative;scroll-margin-top:80px;border-top:1px solid rgba(255,255,255,.07);background:radial-gradient(110% 80% at 50% 0%,rgba(255,124,26,.08),transparent 55%);">
+    <div style="text-align:center;max-width:680px;margin:0 auto;">
+      <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;"><span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>Live simulator</div>
+      <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,54px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;">Build your system. Watch the savings.</h2>
+      <p class="qx-reveal" style="color:#9c958a;font-size:18px;line-height:1.6;margin-top:16px;">Pick your array size and sunshine, switch on the appliances you run, and see generation, grid flow and monthly savings update live.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin-top:58px;align-items:start;">
+
+      <!-- CONTROLS -->
+      <div style="background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:34px;">
+        <!-- system size -->
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+          <span style="color:#bdb6aa;font-size:14.5px;">Solar array size</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#ffc24b;"><span data-out="sizeKw">4.4</span> kW</span>
+        </div>
+        <input id="qx-sys" type="range" min="1" max="12" step="0.4" value="4.4" style="width:100%;cursor:pointer;" />
+        <div style="display:flex;justify-content:space-between;color:#6f685e;font-size:12px;margin-top:8px;font-family:'Space Grotesk',sans-serif;"><span><span data-out="panels">10</span> panels</span><span>440W each</span></div>
+
+        <!-- sun -->
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;">
+          <span style="color:#bdb6aa;font-size:14.5px;">Daily sunshine</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#ffc24b;"><span data-out="sun">4.5</span> hrs</span>
+        </div>
+        <input id="qx-sun" type="range" min="2" max="6" step="0.5" value="4.5" style="width:100%;cursor:pointer;" />
+        <div style="display:flex;justify-content:space-between;color:#6f685e;font-size:12px;margin-top:8px;font-family:'Space Grotesk',sans-serif;"><span>Monsoon / cloudy</span><span>Dry-season sun</span></div>
+
+        <!-- battery -->
+        <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;background:rgba(127,224,168,.05);border:1px solid rgba(127,224,168,.25);border-radius:14px;padding:16px 18px;cursor:pointer;">
+          <input class="qx-appl-input" id="qx-battery" type="checkbox" data-default="1" />
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:22px;height:26px;border:2px solid #7be0a8;border-radius:3px;position:relative;display:inline-block;flex-shrink:0;"><span style="position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:9px;height:2px;background:#7be0a8;"></span><span style="position:absolute;left:2px;right:2px;bottom:2px;height:60%;background:#7be0a8;border-radius:1px;"></span></span>
+            <div><div style="font-weight:600;font-size:15px;">Add 5kWh battery</div><div style="color:#8f8779;font-size:12.5px;">Store surplus for night use</div></div>
+          </div>
+          <span class="qx-switch"><span class="qx-knob"></span></span>
+        </label>
+
+        <!-- appliances -->
+        <div style="margin-top:30px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8779;">Appliances you run</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="100" data-h="5" data-default="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">LED Lights</div><div style="color:#8f8779;font-size:12px;">100 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="75" data-h="8" data-default="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Ceiling Fan</div><div style="color:#8f8779;font-size:12px;">75 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="120" data-h="5" data-default="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Television</div><div style="color:#8f8779;font-size:12px;">120 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="150" data-h="24" data-default="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Refrigerator</div><div style="color:#8f8779;font-size:12px;">150 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="500" data-h="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Washing M/c</div><div style="color:#8f8779;font-size:12px;">500 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="700" data-h="1" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Rice Cooker</div><div style="color:#8f8779;font-size:12px;">700 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="1500" data-h="6" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Air Con</div><div style="color:#8f8779;font-size:12px;">1500 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+          <label class="qx-appl-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 14px;cursor:pointer;">
+            <input class="qx-appl-input qx-appl" type="checkbox" data-w="750" data-h="3" />
+            <div style="min-width:0;"><div style="font-weight:600;font-size:14px;">Water Pump</div><div style="color:#8f8779;font-size:12px;">750 W</div></div>
+            <span class="qx-switch"><span class="qx-knob"></span></span>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);">
+          <span style="color:#9c958a;font-size:14px;">Peak connected load</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#f4efe6;"><span data-out="loadW">565</span> W</span>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div style="display:flex;flex-direction:column;gap:18px;position:sticky;top:96px;">
+        <!-- savings headline -->
+        <div style="position:relative;background:linear-gradient(180deg,rgba(255,194,75,.1),rgba(255,255,255,.012));border:1px solid rgba(255,194,75,.25);border-radius:24px;padding:32px;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,124,26,.25),transparent 70%);"></div>
+          <div style="position:relative;">
+            <div style="color:#bdb6aa;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif;">Estimated monthly saving</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.03em;color:#ffc24b;margin:8px 0 4px;text-shadow:0 0 40px rgba(255,140,30,.35);">৳<span data-out="saveMo">112</span></div>
+            <div style="color:#9c958a;font-size:14px;">was <span data-out="billBefore" style="text-decoration:line-through;">৳3,500</span> → now <span data-out="billAfter" style="color:#f4efe6;font-weight:600;">৳520</span>/mo</div>
+          </div>
+        </div>
+
+        <!-- animated live flow diagram -->
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:22px 22px 10px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;">Live power flow</span>
+            <span style="display:flex;align-items:center;gap:7px;color:#8f8779;font-size:12px;"><span style="width:7px;height:7px;border-radius:50%;background:#7be0a8;box-shadow:0 0 8px 2px rgba(127,224,168,.7);animation:qxBolt 1.4s ease-in-out infinite;"></span>real-time</span>
+          </div>
+          <svg viewBox="0 0 320 296" style="width:100%;height:auto;display:block;">
+            <defs>
+              <radialGradient id="qxSunG" cx="36%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff4d6"/><stop offset="45%" stop-color="#ffc24b"/><stop offset="100%" stop-color="#ff7a1a"/></radialGradient>
+            </defs>
+            <!-- base connectors -->
+            <path d="M160,60 V116" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+            <path d="M138,152 L80,228" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+            <path d="M160,166 V226" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+            <path d="M182,152 L240,228" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+            <!-- animated flow lines -->
+            <path data-flow="solar" d="M160,60 V116" stroke="#ffc24b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9" style="animation:qxDash .9s linear infinite;"></path>
+            <path data-flow="home" d="M138,152 L80,228" stroke="#ffc24b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9" style="animation:qxDash 1s linear infinite;"></path>
+            <path data-flow="batt" d="M160,166 V226" stroke="#7be0a8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9" style="animation:qxDash 1.05s linear infinite;"></path>
+            <path data-flow="grid" d="M182,152 L240,228" stroke="#5b8cff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9" style="animation:qxDash 1.1s linear infinite;"></path>
+            <!-- sun node -->
+            <circle cx="160" cy="36" r="30" fill="rgba(255,140,30,.18)"></circle>
+            <circle cx="160" cy="36" r="21" fill="url(#qxSunG)"></circle>
+            <!-- inverter -->
+            <rect x="126" y="120" width="68" height="44" rx="11" fill="#15110c" stroke="#ffc24b" stroke-width="1.5"></rect>
+            <text x="160" y="146" text-anchor="middle" fill="#ffc24b" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;">INV</text>
+            <!-- home node -->
+            <circle cx="60" cy="248" r="25" fill="#15110c" stroke="rgba(255,194,75,.5)" stroke-width="1.5"></circle>
+            <path d="M50,252 v-7 l10,-8 l10,8 v7 z" fill="none" stroke="#ffc24b" stroke-width="2" stroke-linejoin="round"></path>
+            <!-- battery node -->
+            <circle cx="160" cy="250" r="25" fill="#0e1712" stroke="rgba(127,224,168,.5)" stroke-width="1.5"></circle>
+            <rect x="152" y="241" width="16" height="20" rx="2.5" fill="none" stroke="#7be0a8" stroke-width="2"></rect>
+            <rect x="156" y="237" width="8" height="3" rx="1" fill="#7be0a8"></rect>
+            <rect x="154" y="250" width="12" height="9" rx="1" fill="#7be0a8"></rect>
+            <!-- grid node -->
+            <circle cx="260" cy="248" r="25" fill="#0c111c" stroke="rgba(91,140,255,.5)" stroke-width="1.5"></circle>
+            <rect x="250" y="247" width="5" height="11" rx="1" fill="#5b8cff"></rect>
+            <rect x="258" y="241" width="5" height="17" rx="1" fill="#5b8cff"></rect>
+            <rect x="266" y="244" width="5" height="14" rx="1" fill="#5b8cff"></rect>
+            <!-- labels -->
+            <text x="160" y="284" text-anchor="middle" fill="#7be0a8" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;">BATTERY</text>
+            <text x="60" y="288" text-anchor="middle" fill="#9c958a" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;">HOME</text>
+            <text x="260" y="288" text-anchor="middle" fill="#9c958a" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;">GRID ৳</text>
+            <!-- live value labels -->
+            <text data-out="fSolar" x="170" y="92" fill="#ffc24b" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;">15.4</text>
+            <text data-out="fHome" x="44" y="196" text-anchor="end" fill="#ffc24b" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;">6.9</text>
+            <text data-out="fBatt" x="170" y="200" fill="#7be0a8" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;">5.0</text>
+            <text data-out="fGrid" x="232" y="196" fill="#5b8cff" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;">3.5</text>
+          </svg>
+        </div>
+
+        <!-- energy flow -->
+        <div style="background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;">
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;">Daily energy flow</span>
+            <span style="color:#ffc24b;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;"><span data-out="genDay">15.4</span> kWh</span>
+          </div>
+          <!-- split bar -->
+          <div style="display:flex;height:18px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.06);">
+            <div data-out="barHome" style="width:45%;background:linear-gradient(90deg,#ffc24b,#ff9a3c);"></div>
+            <div data-out="barBatt" style="width:30%;background:linear-gradient(90deg,#7be0a8,#3fae7a);"></div>
+            <div data-out="barGrid" style="width:25%;background:linear-gradient(90deg,#5b8cff,#2a6fdb);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;">
+            <span style="display:flex;align-items:center;gap:6px;color:#9c958a;"><span style="width:9px;height:9px;border-radius:2px;background:#ffc24b;"></span>Home <span data-out="kHome" style="color:#f4efe6;">6.9</span></span>
+            <span style="display:flex;align-items:center;gap:6px;color:#9c958a;"><span style="width:9px;height:9px;border-radius:2px;background:#7be0a8;"></span>Battery <span data-out="kBatt" style="color:#f4efe6;">5.0</span></span>
+            <span style="display:flex;align-items:center;gap:6px;color:#9c958a;"><span style="width:9px;height:9px;border-radius:2px;background:#5b8cff;"></span>Grid <span data-out="kGrid" style="color:#f4efe6;">3.5</span></span>
+          </div>
+        </div>
+
+        <!-- metrics grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#f4efe6;"><span data-out="selfPct">68</span>%</div>
+            <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">Energy self-supplied</div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#5b8cff;">৳<span data-out="revenueYr">192</span></div>
+            <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">Export earnings / yr</div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#f4efe6;"><span data-out="useDay">8.7</span></div>
+            <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">kWh used / day</div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#f4efe6;"><span data-out="saveYr">1,344</span></div>
+            <div style="color:#8f8779;font-size:12.5px;margin-top:4px;">৳ saved / year</div>
+          </div>
+        </div>
+
+        <a href="index.html#quote" style="display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:15px;padding:16px;border-radius:14px;box-shadow:0 14px 40px -12px rgba(255,140,30,.7);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Get this system quoted →</a>
+        <div style="text-align:center;color:#6f685e;font-size:12px;">Indicative model · ৳8/unit import, ৳5/unit net-metering export, 30-day month.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALLATIONS GALLERY -->
+  <section style="padding:30px 7vw 110px;">
+    <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffc24b;"><span style="width:6px;height:6px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 10px 2px rgba(255,140,30,.7);"></span>See it in real life</div>
+    <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,4vw,46px);line-height:1.06;letter-spacing:-.025em;margin:16px 0 0;max-width:640px;">Solar working across Bangladesh.</h2>
+    <p class="qx-reveal" style="color:#b3ab9d;font-size:17px;line-height:1.6;max-width:540px;margin-top:14px;">Drop in your own site photos — rooftop arrays, inverters and battery banks from real Qurax installations.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px;">
+      <div class="qx-reveal" style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.09);">
+        <image-slot id="qx-hsw-g1" style="width:100%;height:300px;" shape="rect" placeholder="Rooftop array — Dhaka home"></image-slot>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(10,8,7,.85),transparent);pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;">Rooftop array · Dhaka</div>
+      </div>
+      <div class="qx-reveal" style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.09);">
+        <image-slot id="qx-hsw-g2" style="width:100%;height:300px;" shape="rect" placeholder="Hybrid inverter & battery bank"></image-slot>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(10,8,7,.85),transparent);pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;">Inverter &amp; battery bank</div>
+      </div>
+      <div class="qx-reveal" style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.09);">
+        <image-slot id="qx-hsw-g3" style="width:100%;height:300px;" shape="rect" placeholder="Commercial / agri rooftop"></image-slot>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(10,8,7,.85),transparent);pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;">Commercial rooftop</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid rgba(255,255,255,.08);padding:54px 7vw 40px;background:rgba(255,255,255,.012);">
+    <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+        <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+      </a>
+      <div style="display:flex;gap:20px;color:#bdb6aa;font-size:14px;flex-wrap:wrap;justify-content:center;">
+        <a href="index.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Home</a>
+        <a href="How Solar Works.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">How it works</a>
+        <a href="Products.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Products</a>
+        <a href="Solar System.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Solar system</a>
+        <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+        <a href="Services.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Services</a>
+        <a href="About.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">About</a>
+        <a href="Team.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Team</a>
+        <a href="index.html#quote" style="transition:color .25s;" style-hover="color:#ffc24b;">Get a quote</a>
+      </div>
+      <span style="color:#6f685e;font-size:13px;">© 2026 Qurax Ltd</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  simRef = (el) => {
+    if (!el || el.__wired) return;
+    el.__wired = true;
+    this._root = el;
+    const recompute = () => this.recompute(el);
+    el.addEventListener('input', recompute);
+    el.addEventListener('change', recompute);
+    const init = () => {
+      el.querySelectorAll('[data-default]').forEach((c) => { c.checked = true; });
+      recompute();
+    };
+    // initial paint (defer so streamed children exist)
+    setTimeout(init, 0);
+    requestAnimationFrame(init);
+    setTimeout(init, 300);
+  };
+
+  recompute = (root) => {
+    const IMPORT = 8, EXPORT = 5, DAYS = 30, BATT = 5;
+    const num = (id, d) => { const e = root.querySelector('#' + id); return e ? parseFloat(e.value) : d; };
+    const sizeKw = num('qx-sys', 4.4);
+    const sun = num('qx-sun', 4.5);
+    const batteryOn = (() => { const e = root.querySelector('#qx-battery'); return e ? e.checked : false; })();
+
+    let loadW = 0, useDay = 0;
+    root.querySelectorAll('.qx-appl').forEach((c) => {
+      if (c.checked) {
+        const w = parseFloat(c.getAttribute('data-w')) || 0;
+        const h = parseFloat(c.getAttribute('data-h')) || 0;
+        loadW += w;
+        useDay += (w * h) / 1000;
+      }
+    });
+
+    const genDay = sizeKw * sun;
+    const directUse = Math.min(genDay, useDay);
+    const afterDirect = genDay - directUse;
+    const toBattery = batteryOn ? Math.min(afterDirect, BATT) : 0;
+    const toGrid = afterDirect - toBattery;
+    // battery discharges later to offset import
+    const deficit = Math.max(0, useDay - genDay);
+    const importDay = Math.max(0, deficit - toBattery);
+    const selfSupplied = useDay - importDay;
+    const selfPct = useDay > 0 ? Math.round((selfSupplied / useDay) * 100) : 0;
+
+    const billBefore = useDay * IMPORT * DAYS;
+    const billAfter = Math.max(0, importDay * IMPORT * DAYS - toGrid * EXPORT * DAYS);
+    const saveMo = Math.max(0, billBefore - billAfter);
+    const revenueYr = toGrid * EXPORT * 365;
+    const saveYr = saveMo * 12;
+
+    const genSafe = genDay > 0 ? genDay : 1;
+    const set = (k, v) => { const e = root.querySelector('[data-out="' + k + '"]'); if (e) e.textContent = v; };
+    const setW = (k, v) => { const e = root.querySelector('[data-out="' + k + '"]'); if (e) e.style.width = v + '%'; };
+    const gbp = (n) => Math.round(n).toLocaleString('en-IN');
+
+    set('sizeKw', sizeKw.toFixed(1));
+    set('panels', Math.max(1, Math.round((sizeKw * 1000) / 440)));
+    set('sun', sun.toFixed(1));
+    set('loadW', gbp(loadW));
+    set('genDay', genDay.toFixed(1));
+    set('useDay', useDay.toFixed(1));
+    set('selfPct', selfPct);
+    set('revenueYr', gbp(revenueYr));
+    set('billBefore', '৳' + gbp(billBefore));
+    set('billAfter', '৳' + gbp(billAfter));
+    set('saveMo', gbp(saveMo));
+    set('saveYr', gbp(saveYr));
+    set('kHome', directUse.toFixed(1));
+    set('kBatt', toBattery.toFixed(1));
+    set('kGrid', toGrid.toFixed(1));
+    setW('barHome', (directUse / genSafe) * 100);
+    setW('barBatt', (toBattery / genSafe) * 100);
+    setW('barGrid', (toGrid / genSafe) * 100);
+
+    // animated flow diagram
+    const setFlow = (k, mag) => {
+      const e = root.querySelector('[data-flow="' + k + '"]');
+      if (!e) return;
+      const w = 2 + 8 * Math.min(1, mag / genSafe);
+      e.setAttribute('stroke-width', w.toFixed(1));
+      e.style.opacity = mag > 0.05 ? '1' : '0.1';
+    };
+    setFlow('solar', genDay);
+    setFlow('home', directUse);
+    setFlow('batt', toBattery);
+    setFlow('grid', toGrid);
+    set('fSolar', genDay.toFixed(1));
+    set('fHome', directUse.toFixed(1));
+    set('fBatt', toBattery.toFixed(1));
+    set('fGrid', toGrid.toFixed(1));
+  };
+
+  renderVals() {
+    return { simRef: this.simRef };
+  }
+}
+</script>
+</body>
+</html>

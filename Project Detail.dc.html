@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x:hidden; }
+  body { margin:0; background:#0a0807; color:#f4efe6; font-family:'Manrope',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#ffc24b; color:#1a1206; }
+  a { color:inherit; text-decoration:none; }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:#0a0807; }
+  ::-webkit-scrollbar-thumb { background:#2a2520; border-radius:8px; }
+  image-slot { display:block; overflow:hidden; background:rgba(255,255,255,.03); }
+  @keyframes qxNavBg { to { background:rgba(12,10,8,.74); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); border-color:rgba(255,255,255,.08); box-shadow:0 10px 40px rgba(0,0,0,.35); } }
+  @keyframes qxReveal { from { opacity:0; transform:translateY(34px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes qxScaleX { from { transform:scaleX(0);} to { transform:scaleX(1);} }
+  @keyframes qxGrow { from { transform:scaleY(0);} to { transform:scaleY(1);} }
+  .qx-reveal { animation:qxReveal .8s cubic-bezier(.2,.7,.2,1) both; animation-timeline:view(); animation-range:entry 0% cover 30%; }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important; animation-iteration-count:1!important;} }
+</style>
+</helmet>
+
+<div>
+
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9000;">
+    <div style="height:100%;background:linear-gradient(90deg,#ffc24b,#ff7a1a);transform-origin:left;transform:scaleX(0);animation:qxScaleX linear both;animation-timeline:scroll(root);"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:8000;display:flex;align-items:center;justify-content:space-between;padding:16px 7vw;border-bottom:1px solid transparent;background:transparent;animation:qxNavBg linear both;animation-timeline:scroll(root);animation-range:0 90px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+      <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:26px;font-size:14px;color:#bdb6aa;">
+      <a href="index.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Home</a>
+      <a href="How Solar Works.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">How it works</a>
+      <a href="Products.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Products</a>
+      <a href="Projects.dc.html" style="color:#ffc24b;font-weight:600;">Projects</a>
+      <a href="Services.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Services</a>
+      <a href="Contact.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Contact</a>
+    </div>
+    <a href="Contact.dc.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;padding:11px 22px;border-radius:100px;font-size:14px;box-shadow:0 10px 30px -10px rgba(255,140,30,.7);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Free quote →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position:relative;overflow:hidden;padding:140px 7vw 40px;">
+    <div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 75% 6%, rgba(255,124,26,.16), transparent 56%);"></div>
+    <div style="position:relative;">
+      <div class="qx-reveal" style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#8f8779;margin-bottom:20px;">
+        <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+        <span style="opacity:.5;">/</span>
+        <span style="color:#bdb6aa;">Gulshan Rooftop Villa</span>
+      </div>
+      <div class="qx-reveal" style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ffc24b;border:1px solid rgba(255,194,75,.3);background:rgba(255,194,75,.06);padding:6px 13px;border-radius:100px;">Residential · Dhaka</div>
+      <h1 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,5.4vw,68px);line-height:1.03;letter-spacing:-.03em;margin:18px 0 0;max-width:840px;">Gulshan Rooftop Villa <span style="color:#ffc24b;">goes 88% off-grid.</span></h1>
+      <p class="qx-reveal" style="color:#b3ab9d;font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:600px;margin:20px 0 0;">An 8kW solar array with 10kWh of battery storage turned a high-bill family home in Gulshan into a near-self-sufficient, load-shedding-proof household.</p>
+    </div>
+  </section>
+
+  <!-- HERO IMAGE + QUICK STATS -->
+  <section style="padding:20px 7vw 60px;">
+    <div class="qx-reveal" style="position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,194,75,.18);box-shadow:0 30px 80px -36px rgba(0,0,0,.7);">
+      <image-slot id="qx-pd-hero" src="images/proj1.png" style="width:100%;height:clamp(300px,46vw,520px);" shape="rect" placeholder="Drop the main project photo — rooftop array"></image-slot>
+    </div>
+    <div class="qx-reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:18px;">
+      <div style="background:linear-gradient(180deg,rgba(255,194,75,.1),rgba(255,255,255,.012));border:1px solid rgba(255,194,75,.25);border-radius:18px;padding:22px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#ffc24b;">88%</div>
+        <div style="color:#9c958a;font-size:13px;margin-top:4px;">Bill reduction</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#f4efe6;">৳9,200</div>
+        <div style="color:#9c958a;font-size:13px;margin-top:4px;">Saved / month</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#f4efe6;">4.2 yr</div>
+        <div style="color:#9c958a;font-size:13px;margin-top:4px;">Payback period</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#7be0a8;">7.2 t</div>
+        <div style="color:#9c958a;font-size:13px;margin-top:4px;">CO₂ cut / year</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW + SPEC SIDEBAR -->
+  <section style="padding:20px 7vw 80px;">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start;">
+      <div class="qx-reveal">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 16px;">The challenge</h2>
+        <p style="color:#b3ab9d;font-size:16.5px;line-height:1.7;margin:0 0 28px;">The family's monthly electricity bill had crossed ৳10,500, and frequent load-shedding meant the diesel generator ran most evenings — noisy, costly and polluting. They wanted reliable, clean power with real savings, and freedom from the grid during outages.</p>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 16px;">Our solution</h2>
+        <p style="color:#b3ab9d;font-size:16.5px;line-height:1.7;margin:0 0 16px;">Qurax engineered an 8kW rooftop array using 18× 440W panels, paired with a 10kWh PowerWall battery and a smart hybrid inverter. We handled the structural survey, net-metering application and a one-day install.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:22px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#ffc24b;margin-top:2px;">✓</span><span style="color:#cfc7ba;font-size:15.5px;line-height:1.55;">Daytime: panels run the home and charge the battery in parallel.</span></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#ffc24b;margin-top:2px;">✓</span><span style="color:#cfc7ba;font-size:15.5px;line-height:1.55;">Evening: stored battery power covers the household — no generator.</span></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#ffc24b;margin-top:2px;">✓</span><span style="color:#cfc7ba;font-size:15.5px;line-height:1.55;">Surplus is exported to the grid under net metering for bill credit.</span></div>
+        </div>
+      </div>
+
+      <!-- spec card -->
+      <div class="qx-reveal" style="background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:30px;position:sticky;top:96px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#ffc24b;margin-bottom:18px;">System specs</div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Array size</span><span style="font-weight:600;font-size:14.5px;">8.0 kW</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Panels</span><span style="font-weight:600;font-size:14.5px;">18× 440W mono</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Inverter</span><span style="font-weight:600;font-size:14.5px;">Hybrid 10kW</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Battery</span><span style="font-weight:600;font-size:14.5px;">10 kWh LiFePO₄</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Annual yield</span><span style="font-weight:600;font-size:14.5px;">~11,700 kWh</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);"><span style="color:#9c958a;font-size:14px;">Install time</span><span style="font-weight:600;font-size:14.5px;">1 day</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;"><span style="color:#9c958a;font-size:14px;">Completed</span><span style="font-weight:600;font-size:14.5px;">Mar 2026</span></div>
+        <a href="How Solar Works.dc.html#simulator" style="display:block;text-align:center;margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#f4efe6;font-weight:600;font-size:14px;padding:12px;border-radius:11px;transition:background .25s ease;" style-hover="background:rgba(255,255,255,.1);">Size a system like this →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section style="padding:60px 7vw;border-top:1px solid rgba(255,255,255,.07);background:radial-gradient(110% 70% at 50% 0%,rgba(255,124,26,.06),transparent 55%);">
+    <div class="qx-reveal" style="max-width:560px;margin:0 auto 44px;text-align:center;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,42px);letter-spacing:-.025em;margin:0;">Before &amp; after Qurax.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:760px;margin:0 auto;">
+      <div class="qx-reveal" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px;">
+        <div style="color:#9c958a;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif;">Before</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;margin-top:18px;"><div style="width:64px;height:130px;background:linear-gradient(180deg,#3a342c,#2a2520);border-radius:10px 10px 0 0;"></div><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;">৳10,500</div><div style="color:#8f8779;font-size:13px;">monthly bill</div></div></div>
+        <p style="color:#9c958a;font-size:14px;line-height:1.6;margin:20px 0 0;">Grid-dependent, diesel generator on most evenings, rising tariffs.</p>
+      </div>
+      <div class="qx-reveal" style="background:linear-gradient(180deg,rgba(255,194,75,.09),rgba(255,124,26,.03));border:1px solid rgba(255,194,75,.3);border-radius:20px;padding:30px;">
+        <div style="color:#ffc24b;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif;">After</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;margin-top:18px;"><div style="width:64px;height:20px;background:linear-gradient(180deg,#ffc24b,#ff7a1a);border-radius:10px 10px 0 0;box-shadow:0 0 24px rgba(255,140,30,.5);"></div><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;color:#ffc24b;">৳1,300</div><div style="color:#8f8779;font-size:13px;">monthly bill</div></div></div>
+        <p style="color:#cfc7ba;font-size:14px;line-height:1.6;margin:20px 0 0;">Solar + battery powered, silent through outages, ৳9,200 saved every month.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section style="padding:70px 7vw;">
+    <h2 class="qx-reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 26px;">Project gallery</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+      <div class="qx-reveal" style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.09);"><image-slot id="qx-pd-g1" src="images/install.png" style="width:100%;height:240px;" shape="rect" placeholder="Install in progress"></image-slot></div>
+      <div class="qx-reveal" style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.09);"><image-slot id="qx-pd-g2" src="images/inverter.png" style="width:100%;height:240px;" shape="rect" placeholder="Inverter & battery"></image-slot></div>
+      <div class="qx-reveal" style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.09);"><image-slot id="qx-pd-g3" src="images/proj6.png" style="width:100%;height:240px;" shape="rect" placeholder="Finished rooftop"></image-slot></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section style="padding:20px 7vw 80px;">
+    <div class="qx-reveal" style="max-width:860px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:44px;text-align:center;">
+      <div style="color:#ffc24b;letter-spacing:3px;font-size:16px;">★★★★★</div>
+      <p style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,28px);line-height:1.45;letter-spacing:-.01em;margin:20px 0 26px;">"Our bill dropped from ৳10,500 to almost nothing, and the generator hasn't run since. The Qurax team was professional from survey to switch-on."</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:13px;">
+        <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffc24b,#ff7a1a);display:flex;align-items:center;justify-content:center;color:#1a1206;font-weight:700;font-family:'Space Grotesk',sans-serif;">RK</span>
+        <div style="text-align:left;"><div style="font-weight:600;font-size:15px;">Rafiq Khan</div><div style="color:#8f8779;font-size:13px;">Homeowner · Gulshan, Dhaka</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:20px 7vw 100px;text-align:center;">
+    <div class="qx-reveal" style="max-width:640px;margin:0 auto;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,4.4vw,50px);line-height:1.05;letter-spacing:-.03em;margin:0;">Want results like this?</h2>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap;">
+        <a href="Contact.dc.html" style="background:linear-gradient(135deg,#ffc24b,#ff7a1a);color:#1a1206;font-weight:700;font-size:16px;padding:16px 30px;border-radius:100px;box-shadow:0 16px 44px -12px rgba(255,140,30,.75);transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Get a free quote →</a>
+        <a href="Projects.dc.html" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#f4efe6;font-weight:600;font-size:16px;padding:16px 28px;border-radius:100px;transition:background .25s ease;" style-hover="background:rgba(255,255,255,.08);">← All projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid rgba(255,255,255,.08);padding:54px 7vw 40px;background:rgba(255,255,255,.012);">
+    <div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center;">
+      <a href="index.html" style="display:flex;align-items:center;gap:11px;">
+        <span style="width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2cf,#ffb020 50%,#ff7a1a);box-shadow:0 0 18px 3px rgba(255,140,30,.7);"></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.2em;font-size:17px;">QURAX</span>
+      </a>
+      <div style="display:flex;gap:20px;color:#bdb6aa;font-size:14px;flex-wrap:wrap;justify-content:center;">
+        <a href="index.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Home</a>
+        <a href="How Solar Works.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">How it works</a>
+        <a href="Products.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Products</a>
+        <a href="Solar System.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Solar system</a>
+        <a href="Projects.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Projects</a>
+        <a href="Services.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Services</a>
+        <a href="About.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">About</a>
+        <a href="Team.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Team</a>
+        <a href="Contact.dc.html" style="transition:color .25s;" style-hover="color:#ffc24b;">Contact</a>
+      </div>
+      <span style="color:#6f685e;font-size:13px;">© 2026 Qurax Ltd</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>
